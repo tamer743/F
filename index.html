@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى نبض قلبي ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            /* خلفية بتدرج رائع يجمع بين البينك والأحمر */
+            background: linear-gradient(135deg, #ff1e56 0%, #ff6b8b 50%, #850024 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* تأثير القلوب الملونة بالبينك والأحمر في الخلفية */
+        .heart-bg {
+            position: absolute;
+            animation: float 6s linear infinite;
+            z-index: 1;
+            bottom: -50px;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) scale(0.5) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.8; }
+            90% { opacity: 0.5; }
+            100% { transform: translateY(-115vh) scale(1.4) rotate(360deg); opacity: 0; }
+        }
+
+        /* الكارت الرئيسي بتصميم زجاجي عصري */
+        .card {
+            background: rgba(255, 255, 255, 0.92);
+            padding: 40px 30px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 90%;
+            width: 420px;
+            z-index: 10;
+            border: 3px solid #ff1e56;
+            backdrop-filter: blur(8px);
+            box-sizing: border-box;
+        }
+
+        /* عناوين باللون الأحمر الداكن والبينك */
+        h1 { 
+            color: #bd003c; 
+            font-size: 1.8rem; 
+            margin-top: 0; 
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        p { 
+            color: #4a4a4a; 
+            font-size: 1rem; 
+            margin-bottom: 25px; 
+            line-height: 1.6;
+            font-weight: 400;
+        }
+        
+        /* صندوق كلمات الأغنية */
+        .lyrics-box {
+            background: linear-gradient(145deg, #fff0f3, #ffffff);
+            padding: 30px 20px;
+            border-radius: 20px;
+            margin: 20px 0;
+            border: 1.5px solid #ff6b8b;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            height: 0;
+            overflow: hidden;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: inset 0 3px 10px rgba(255, 30, 86, 0.08);
+        }
+
+        .lyrics-box.show {
+            opacity: 1;
+            height: auto;
+            min-height: 100px;
+            margin: 20px 0;
+        }
+
+        /* نص الأغنية باللون الأحمر المشرق */
+        .lyrics-text {
+            color: #ff1e56;
+            font-size: 1.35rem;
+            line-height: 1.8;
+            font-weight: 700;
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+            opacity: 0;
+            transform: scale(0.95);
+        }
+
+        .lyrics-text.fade-in {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* زر التشغيل بلون أحمر متوهج ينبض عند الحركية */
+        button {
+            background: linear-gradient(45deg, #ff1e56, #ff4757);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(255, 30, 86, 0.4);
+            outline: none;
+        }
+
+        button:hover { 
+            transform: translateY(-4px) scale(1.03); 
+            box-shadow: 0 15px 30px rgba(255, 30, 86, 0.6); 
+            background: linear-gradient(45deg, #ff4757, #ff1e56);
+        }
+        
+        button:active {
+            transform: translateY(-1px) scale(1);
+        }
+
+        .footer-note {
+            margin-top: 25px;
+            font-size: 0.9rem;
+            color: #7a7a7a;
+            font-style: italic;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="hearts-container"></div>
+
+    <div class="card">
+        <h1 id="mainTitle">إلى من ملكت قلبي ❤️</h1>
+        <p id="subTitle">كل تفصيلة فيكي بتخليني أحبك أكتر، أنتي الأغنية الحلوة اللي في حياتي</p>
+        
+        <div id="lyricsSection" class="lyrics-box">
+            <div class="lyrics-text" id="lyricsContent"></div>
+        </div>
+
+        <button id="startBtn" onclick="startSurprise()">اسمعي لحن حبنا 🎵</button>
+        
+        <!-- تأكد من تغيير اسم ملف الصوت إلى lovesong.mp3 -->
+        <audio id="bgMusic" loop>
+            <source src="lovesong.mp3" type="audio/mpeg">
+        </audio>
+        <div class="footer-note" id="footer">أنتي دقات قلبي المستمرة..</div>
+    </div>
+
+    <script>
+        // مصفوفة من الألوان لتقوم القلوب بالتنوع بين الأحمر والبينك
+        const heartColors = ['#ff1e56', '#ff6b8b', '#ff4757', '#bd003c', '#ffb3c1'];
+
+        // توليد تأثير القلوب المتطايرة بشكل عشوائي ومبهج
+        function createHeart() {
+            const container = document.getElementById('hearts-container');
+            const heart = document.createElement('div');
+            heart.classList.add('heart-bg');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 18 + 12 + 'px';
+            heart.style.color = heartColors[Math.floor(Math.random() * heartColors.length)];
+            heart.style.animationDuration = Math.random() * 3 + 4 + 's'; 
+            container.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+        setInterval(createHeart, 300);
+
+        // كلمات الـ Love Song الرومانسية المحدثة
+        const lyrics = [
+            "في عيونك لقيت كوني وأحلامي.. ✨",
+            "أنتي أجمل غنوة بيعزفها قلبي ❤️",
+            "كل ثانية معاكي بتسوى العمر كله..",
+            "حبك مش مجرد كلمة.. حبك حياة جديدة 🌹",
+            "لما بتبتسمي الدنيا كلها بتضحكلي.. 😍",
+            "أنتي الأمان اللي كنت دايماً بدور عليه..",
+            "لو جمعت أغاني الحب اللي في العالم..",
+            "مش هتوصف جزء بسيط من اللي حاسه معاكي.. 🎶",
+            "يا أغلى من روحي.. هفضل أحبك لآخر العمر ❤️"
+        ];
+
+        function startSurprise() {
+            const btn = document.getElementById('startBtn');
+            const lyricsBox = document.getElementById('lyricsSection');
+            const lyricsContent = document.getElementById('lyricsContent');
+            const audio = document.getElementById('bgMusic');
+
+            // إخفاء الزر وإظهار الكلمات بحركة انسيابية ممتازة
+            btn.style.display = 'none';
+            lyricsBox.classList.add('show');
+            
+            // تشغيل أغنية الـ Love song
+            audio.play().catch((error) => {
+                console.log("تأكد من وجود ملف الصوت وتسميته باسم lovesong.mp3 في نفس المجلد.");
+            });
+
+            let i = 0;
+            
+            function changeText() {
+                if (i < lyrics.length) {
+                    lyricsContent.classList.remove('fade-in');
+                    
+                    setTimeout(() => {
+                        lyricsContent.innerHTML = lyrics[i];
+                        lyricsContent.classList.add('fade-in');
+                        i++;
+                    }, 500); 
+                } else {
+                    i = 0; // يعيد تكرار الكلمات الرومانسية من البداية بشكل مستمر
+                    changeText();
+                }
+            }
+
+            changeText();
+            setInterval(changeText, 4800); // الانتقال بين جمل الحب كل 4.8 ثانية لمنحها وقتاً مريحاً للقراءة
+        }
+    </script>
+</body>
+</html>
+  
